@@ -1,25 +1,442 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resistência 16-bits</title>
-    <link rel="stylesheet" href="front.css">
-   
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Página inicial do estúdio indie brasileiro Resistência 16-bits. Jogo em produção: pixel art e fantasia sombria." />
+<link rel="icon" href="data:," />
+<title>Resistência 16-bits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#160a24;
+    --bg-2:#1e0f33;
+    --panel:#24123e;
+    --panel-2:#2b1749;
+    --ink:#f4ecff;
+    --muted:#c9b8e6;
+    --faint:#9d87c4;
+    --line:#452a6e;
+    --red:#c01f1f;
+    --red-dark:#7d0f14;
+    --gold:#f5a400;
+    --gold-ink:#2a1600;
+    --green:#8fe63e;
+    --violet:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 85% -120px, rgba(139,92,246,.28), transparent 62%),
+      radial-gradient(800px 460px at -160px 38%, rgba(192,31,31,.16), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    overflow-x:hidden;
+  }
+  /* pontinhos pixelados de fundo */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(rgba(201,184,230,.20) 1px, transparent 1.4px),
+      radial-gradient(rgba(143,230,62,.14) 1px, transparent 1.4px);
+    background-size:72px 72px, 118px 118px;
+    background-position:12px 20px, 54px 76px;
+  }
+  main, header, footer, .proto-bar{position:relative; z-index:1}
+  a{color:inherit}
+  img{max-width:100%; display:block}
+  .wrap{width:min(1120px, 100% - 40px); margin-inline:auto}
+  .pixel{font-family:"Press Start 2P", monospace; font-weight:400}
+
+  /* faixa do protótipo */
+  .proto-bar{
+    background:#0d0518; color:var(--faint);
+    font-size:.82rem; text-align:center;
+    padding:8px 16px; border-bottom:1px solid var(--line);
+  }
+  .proto-bar strong{color:var(--gold); font-weight:700}
+
+  /* topo */
+  header.topo{
+    position:sticky; top:0; z-index:20;
+    background:rgba(22,10,36,.92); backdrop-filter:blur(8px);
+    border-bottom:3px solid var(--line);
+  }
+  .topo-in{display:flex; align-items:center; gap:16px; padding:10px 0}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px; margin-right:auto}
+  .brand img{height:56px; width:auto; max-width:150px; object-fit:contain; image-rendering:pixelated}
+  .brand span{font-family:"Press Start 2P", monospace; font-size:.72rem; line-height:1.7; letter-spacing:.02em}
+  .brand span em{font-style:normal; color:var(--gold)}
+  nav.principal{display:flex; gap:6px}
+  nav.principal a{
+    text-decoration:none; font-weight:700; font-size:.95rem; color:var(--muted);
+    padding:10px 14px; min-height:44px; display:inline-flex; align-items:center;
+    border:2px solid transparent;
+  }
+  nav.principal a:hover, nav.principal a:focus-visible{color:var(--ink); border-color:var(--line); background:var(--panel)}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+  /* hero */
+  .hero{position:relative; overflow:hidden; border-bottom:3px solid var(--line)}
+  .hero-bg{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 72%;
+    image-rendering:pixelated; opacity:.34;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(22,10,36,.72) 0%, rgba(22,10,36,.55) 45%, var(--bg) 100%);
+  }
+  .hero-in{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center;
+    padding:64px 0 72px;
+  }
+  .selo{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:"Press Start 2P", monospace; font-size:.62rem; letter-spacing:.04em;
+    color:var(--green); border:2px solid rgba(143,230,62,.55);
+    padding:9px 12px; background:rgba(13,5,24,.72); margin:0 0 26px;
+  }
+  .selo i{width:9px; height:9px; background:var(--green); flex:none; animation:piscar 1.6s steps(2) infinite}
+  @keyframes piscar{50%{opacity:.25}}
+  h1{
+    font-family:"Press Start 2P", monospace; font-weight:400;
+    font-size:clamp(1.65rem, 5.2vw, 3.1rem); line-height:1.45; margin:0 0 22px;
+    text-shadow:5px 5px 0 var(--red-dark);
+  }
+  h1 .bits{color:var(--gold)}
+  .hero-frase{font-size:clamp(1.08rem, 2.4vw, 1.35rem); color:var(--muted); margin:0 0 34px; max-width:34ch}
+  .hero-frase strong{color:var(--ink)}
+  .botoes{display:flex; flex-wrap:wrap; gap:14px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; min-height:52px;
+    padding:13px 20px; text-decoration:none; font-weight:800; font-size:1rem;
+    border:3px solid #0d0518; box-shadow:5px 5px 0 #0d0518;
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover{transform:translate(-1px,-1px); box-shadow:6px 6px 0 #0d0518}
+  .btn:active{transform:translate(3px,3px); box-shadow:2px 2px 0 #0d0518}
+  .btn svg{width:20px; height:20px; flex:none}
+  .btn-insta{background:var(--gold); color:var(--gold-ink)}
+  .btn-discord{background:var(--violet); color:#fff}
+  .hero-logo{display:flex; justify-content:center}
+  .hero-logo img{
+    width:min(460px, 100%); height:auto; image-rendering:pixelated;
+    filter:drop-shadow(0 18px 34px rgba(0,0,0,.55));
+  }
+
+  /* seções */
+  section{padding:72px 0}
+  section + section{border-top:3px solid var(--line)}
+  .sec-cab{max-width:680px; margin-bottom:36px}
+  h2{
+    font-family:"Press Start 2P", monospace; font-weight:400;
+    font-size:clamp(1.05rem, 3.4vw, 1.55rem); line-height:1.6; margin:0 0 16px;
+  }
+  h2::before{content:"▸ "; color:var(--red)}
+  .sec-cab p{color:var(--muted); font-size:1.06rem; margin:0}
+  .sec-cab p strong{color:var(--ink)}
+  .sec-cab a{color:var(--gold); font-weight:700}
+
+  /* galeria */
+  .galeria{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  figure.cena{margin:0; background:var(--panel); border:3px solid var(--line); box-shadow:7px 7px 0 rgba(0,0,0,.4)}
+  figure.cena.destaque{grid-column:1 / -1}
+  figure.cena button{
+    display:block; width:100%; padding:0; border:0; background:#000; cursor:zoom-in; min-height:44px;
+  }
+  figure.cena img{width:100%; aspect-ratio:16/7.4; object-fit:cover; image-rendering:pixelated}
+  figure.cena.destaque img{aspect-ratio:16/6.4}
+  figure.cena figcaption{
+    display:flex; justify-content:space-between; gap:12px; align-items:center;
+    padding:12px 16px; font-size:.9rem; color:var(--muted);
+  }
+  figure.cena figcaption b{font-family:"Press Start 2P", monospace; font-weight:400; font-size:.62rem; color:var(--gold)}
+  .galeria-nota{color:var(--faint); font-size:.92rem; margin:18px 0 0}
+
+  /* sobre */
+  .sobre-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:36px; align-items:start}
+  .sobre-texto p{color:var(--muted); font-size:1.08rem; margin:0 0 18px}
+  .sobre-texto p strong{color:var(--ink)}
+  .hashtag{color:var(--green); font-weight:800; white-space:nowrap}
+  .ficha{
+    background:var(--panel); border:3px solid var(--line); box-shadow:7px 7px 0 rgba(0,0,0,.4);
+    padding:24px;
+  }
+  .ficha h3{font-family:"Press Start 2P", monospace; font-weight:400; font-size:.72rem; line-height:1.8; margin:0 0 18px; color:var(--gold)}
+  .ficha dl{margin:0; display:grid; gap:14px}
+  .ficha div{display:flex; justify-content:space-between; gap:16px; border-bottom:2px dashed var(--line); padding-bottom:12px}
+  .ficha div:last-child{border-bottom:0; padding-bottom:0}
+  .ficha dt{color:var(--faint); font-size:.92rem}
+  .ficha dd{margin:0; font-weight:700; text-align:right}
+
+  /* contato */
+  .contato-lista{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px}
+  .contato-card{
+    display:block; text-decoration:none; background:var(--panel);
+    border:3px solid var(--line); box-shadow:7px 7px 0 rgba(0,0,0,.4);
+    padding:24px; min-height:44px;
+    transition:transform .08s ease, border-color .08s ease;
+  }
+  .contato-card:hover{transform:translate(-2px,-2px); border-color:var(--violet)}
+  .contato-card svg{width:28px; height:28px; color:var(--gold); margin-bottom:14px}
+  .contato-card h3{margin:0 0 6px; font-size:1.05rem}
+  .contato-card p{margin:0; color:var(--muted); word-break:break-word}
+  .contato-card .seta{color:var(--green); font-weight:800}
+
+  footer{
+    border-top:3px solid var(--line); background:#0d0518;
+    padding:34px 0 calc(34px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    text-align:center;
+  }
+  footer .copy{font-family:"Press Start 2P", monospace; font-size:.72rem; line-height:1.9; margin:0 0 12px}
+  footer .proto{color:var(--faint); font-size:.88rem; margin:0}
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:50; display:none;
+    background:rgba(8,3,16,.94); padding:20px;
+    align-items:center; justify-content:center; flex-direction:column; gap:16px;
+  }
+  .lightbox.aberto{display:flex}
+  .lightbox img{
+    max-width:min(1100px, 100%); max-height:76vh; width:auto; height:auto;
+    border:3px solid var(--line); image-rendering:pixelated; background:#000;
+  }
+  .lightbox p{margin:0; color:var(--muted); text-align:center}
+  .lightbox .controles{display:flex; gap:12px}
+  .lightbox button{
+    min-width:52px; min-height:52px; padding:12px 18px; cursor:pointer;
+    background:var(--panel-2); color:var(--ink); font:inherit; font-weight:800;
+    border:3px solid var(--line); box-shadow:4px 4px 0 #000;
+  }
+  .lightbox button:hover{border-color:var(--gold)}
+
+  @media (max-width: 820px){
+    .hero-in{grid-template-columns:1fr; padding:44px 0 56px; gap:8px}
+    .hero-logo{order:-1}
+    .hero-logo img{width:min(320px, 86%)}
+    .hero-frase{max-width:none}
+    .sobre-grid{grid-template-columns:1fr}
+    .contato-lista{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width: 620px){
+    .wrap{width:calc(100% - 32px)}
+    .brand span{display:none}
+    .brand img{height:48px; max-width:110px}
+    nav.principal a{padding:10px 9px; font-size:.92rem}
+    .galeria{grid-template-columns:1fr}
+    figure.cena img, figure.cena.destaque img{aspect-ratio:16/9}
+    .botoes .btn{flex:1 1 100%; justify-content:center}
+    .ficha div{flex-direction:column; gap:2px}
+    .ficha dd{text-align:left}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .selo i{animation:none}
+    .btn, .contato-card{transition:none}
+  }
+</style>
 </head>
 <body>
-<div class="center-content">
-    <img class="logo-img" src="logoestudio17.png" alt="Logo Estúdio" style="width:800px; height:500px;">
-    
-    <div class="tabs" aria-label="Navegação principal">
-        <a href="Sobre.html" onclick="transition(event)">Sobre nós</a>
-        <a href="Contato.html" onclick="transition(event)">Contato</a>
-        <a href="JogosDev.html" onclick="transition(event)">Jogos em desenvolvimento</a>
-        <a href="Vagas.html" onclick="transition(event)">Trabalhe conosco</a>
-    </div>
-    <h4>©Desenvolvido por Resistência 16-bits versão 1.0</h4>
 
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="brand" href="#inicio" aria-label="Resistência 16-bits — voltar ao início">
+      <img src="logoestudio17.png" alt="Logo do estúdio Resistência 16-bits" onerror="this.nextElementSibling.style.display='block';this.remove()" />
+      <span>RESISTÊNCIA<br /><em>16-BITS</em></span>
+    </a>
+    <nav class="principal" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#jogo">Jogo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div class="hero">
+    <img class="hero-bg" src="img3.png" alt="" aria-hidden="true" />
+    <div class="wrap hero-in">
+      <div>
+        <p class="selo"><i aria-hidden="true"></i> JOGO EM PRODUÇÃO</p>
+        <h1>Resistência <span class="bits">16-bits</span></h1>
+        <p class="hero-frase"><strong>Estúdio indie brasileiro.</strong> Jogo em produção: pixel art e fantasia sombria.</p>
+        <div class="botoes">
+          <a class="btn btn-insta" href="https://www.instagram.com/resistencia16bits" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            Instagram @resistencia16bits
+          </a>
+          <a class="btn btn-discord" href="https://discord.gg/uEjsZGCV" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.5 4l-.2.4a13.6 13.6 0 0 1 3.6 1.8 12.9 12.9 0 0 0-11.8 0A13.6 13.6 0 0 1 9.7 4.4L9.5 4a16.6 16.6 0 0 0-4.1 1.3C2.8 9.1 2.1 12.8 2.4 16.4A16.8 16.8 0 0 0 7.5 19l.4-.6a10.8 10.8 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11 0l.4.3c-.6.4-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.7-7.8-3.2-11.1ZM8.7 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z"/></svg>
+            Entrar no Discord
+          </a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="logoestudio17.png" alt="Emblema do estúdio Resistência 16-bits" onerror="this.closest('.hero-logo').remove()" />
+      </div>
+    </div>
+  </div>
+
+  <section id="jogo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Jogo em desenvolvimento</h2>
+        <p>Nosso jogo está <strong>em produção</strong>: pixel art e fantasia sombria, cena a cena. As novidades do desenvolvimento saem primeiro no <a href="https://www.instagram.com/resistencia16bits" target="_blank" rel="noopener">Instagram @resistencia16bits</a> — segue lá pra acompanhar.</p>
+      </div>
+
+      <div class="galeria">
+        <figure class="cena destaque">
+          <button type="button" data-ampliar="0" aria-label="Ampliar imagem 1 do jogo em produção">
+            <img src="img1.png" alt="Cena em pixel art do jogo em produção: personagem de pele verde e túnica roxa em um campo verde, com fundo escuro" loading="lazy" />
+          </button>
+          <figcaption><span>Cena do jogo em produção</span><b>01 / 03</b></figcaption>
+        </figure>
+        <figure class="cena">
+          <button type="button" data-ampliar="1" aria-label="Ampliar imagem 2 do jogo em produção">
+            <img src="img2.png" alt="Cena noturna em pixel art do jogo em produção, com rio escuro, vagalumes e o personagem de pele verde e túnica roxa à esquerda" loading="lazy" />
+          </button>
+          <figcaption><span>Cena do jogo em produção</span><b>02 / 03</b></figcaption>
+        </figure>
+        <figure class="cena">
+          <button type="button" data-ampliar="2" aria-label="Ampliar imagem 3 do jogo em produção">
+            <img src="img3.png" alt="Cena noturna em pixel art do jogo em produção, com rio escuro, vagalumes e o personagem de pele verde e túnica roxa no campo" loading="lazy" />
+          </button>
+          <figcaption><span>Cena do jogo em produção</span><b>03 / 03</b></figcaption>
+        </figure>
+      </div>
+      <p class="galeria-nota">Toque ou clique em uma imagem para ver maior. Imagens do jogo em desenvolvimento — o visual ainda pode mudar até o lançamento.</p>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Sobre nós</h2>
+      </div>
+      <div class="sobre-grid">
+        <div class="sobre-texto">
+          <p>A <strong>Resistência 16-bits</strong> é um estúdio indie brasileiro. Estamos produzindo um jogo em pixel art, de fantasia sombria, ainda em fase de produção.</p>
+          <p>Fazemos jogo com identidade e posição: <span class="hashtag">#antifascismo</span>, sempre. Acompanhe o desenvolvimento pelo Instagram e venha conversar com a gente no Discord.</p>
+        </div>
+        <aside class="ficha" aria-label="Resumo do estúdio">
+          <h3>▸ FICHA DO ESTÚDIO</h3>
+          <dl>
+            <div><dt>Estúdio</dt><dd>Resistência 16-bits</dd></div>
+            <div><dt>Origem</dt><dd>Brasil</dd></div>
+            <div><dt>Projeto atual</dt><dd>Jogo em produção</dd></div>
+            <div><dt>Estilo</dt><dd>Pixel art · fantasia sombria</dd></div>
+            <div><dt>Posição</dt><dd class="hashtag">#antifascismo</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="sec-cab">
+        <h2>Contato</h2>
+        <p>Quer falar com o estúdio, acompanhar o jogo ou só trocar uma ideia? Chega mais:</p>
+      </div>
+      <div class="contato-lista">
+        <a class="contato-card" href="mailto:resistencia16bits@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <h3>E-mail</h3>
+          <p>resistencia16bits@gmail.com <span class="seta">→</span></p>
+        </a>
+        <a class="contato-card" href="https://www.instagram.com/resistencia16bits" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <h3>Instagram</h3>
+          <p>@resistencia16bits <span class="seta">→</span></p>
+        </a>
+        <a class="contato-card" href="https://discord.gg/uEjsZGCV" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.5 4l-.2.4a13.6 13.6 0 0 1 3.6 1.8 12.9 12.9 0 0 0-11.8 0A13.6 13.6 0 0 1 9.7 4.4L9.5 4a16.6 16.6 0 0 0-4.1 1.3C2.8 9.1 2.1 12.8 2.4 16.4A16.8 16.8 0 0 0 7.5 19l.4-.6a10.8 10.8 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11 0l.4.3c-.6.4-1.1.6-1.7.8l.4.6a16.8 16.8 0 0 0 5.1-2.6c.4-4.2-.7-7.8-3.2-11.1ZM8.7 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2Z"/></svg>
+          <h3>Discord</h3>
+          <p>Comunidade do estúdio <span class="seta">→</span></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="copy">© Resistência 16-bits</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada do jogo em produção">
+  <img id="lightbox-img" src="img1.png" alt="" />
+  <p id="lightbox-legenda"></p>
+  <div class="controles">
+    <button type="button" id="lb-anterior" aria-label="Imagem anterior">← Anterior</button>
+    <button type="button" id="lb-fechar">Fechar ✕</button>
+    <button type="button" id="lb-proxima" aria-label="Próxima imagem">Próxima →</button>
+  </div>
 </div>
+
+<script>
+(function () {
+  var imagens = [
+    { src: "img1.png", alt: "Cena em pixel art do jogo em produção: personagem de pele verde e túnica roxa em um campo verde, com fundo escuro" },
+    { src: "img2.png", alt: "Cena noturna em pixel art do jogo em produção, com rio escuro, vagalumes e o personagem de pele verde e túnica roxa à esquerda" },
+    { src: "img3.png", alt: "Cena noturna em pixel art do jogo em produção, com rio escuro, vagalumes e o personagem de pele verde e túnica roxa no campo" }
+  ];
+  var caixa = document.getElementById("lightbox");
+  var img = document.getElementById("lightbox-img");
+  var legenda = document.getElementById("lightbox-legenda");
+  var atual = 0;
+  var ultimoFoco = null;
+
+  function mostrar(i) {
+    atual = (i + imagens.length) % imagens.length;
+    img.src = imagens[atual].src;
+    img.alt = imagens[atual].alt;
+    legenda.textContent = "Cena do jogo em produção — " + (atual + 1) + " de " + imagens.length;
+  }
+  function abrir(i, origem) {
+    ultimoFoco = origem || null;
+    mostrar(i);
+    caixa.classList.add("aberto");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lb-fechar").focus();
+  }
+  function fechar() {
+    caixa.classList.remove("aberto");
+    document.body.style.overflow = "";
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  var botoes = document.querySelectorAll("[data-ampliar]");
+  for (var k = 0; k < botoes.length; k++) {
+    botoes[k].addEventListener("click", function () {
+      abrir(parseInt(this.getAttribute("data-ampliar"), 10), this);
+    });
+  }
+  document.getElementById("lb-fechar").addEventListener("click", fechar);
+  document.getElementById("lb-anterior").addEventListener("click", function () { mostrar(atual - 1); });
+  document.getElementById("lb-proxima").addEventListener("click", function () { mostrar(atual + 1); });
+  caixa.addEventListener("click", function (e) { if (e.target === caixa) fechar(); });
+  document.addEventListener("keydown", function (e) {
+    if (!caixa.classList.contains("aberto")) return;
+    if (e.key === "Escape") fechar();
+    if (e.key === "ArrowLeft") mostrar(atual - 1);
+    if (e.key === "ArrowRight") mostrar(atual + 1);
+  });
+})();
+</script>
 </body>
-    <script defer src="efeitos.js"></script>
 </html>
